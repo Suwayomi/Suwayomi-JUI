@@ -325,6 +325,7 @@
     <string name="host_auth_password">Auth password</string>
     <string name="server_url">Server URL</string>
     <string name="server_port">Server PORT</string>
+    <string name="invalid_server_port">Enter a port between 1 and 65535.</string>
     <string name="server_path_prefix">Server Path Prefix</string>
     <string name="server_path_prefix_sub">Path prefix to be used before endpoint paths, leave blank for unused.</string>
     <string name="server_preference_warning">Warning</string>

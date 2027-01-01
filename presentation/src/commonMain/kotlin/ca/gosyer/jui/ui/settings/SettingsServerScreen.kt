@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import ca.gosyer.jui.core.lang.launchIO
 import ca.gosyer.jui.domain.server.model.Auth
 import ca.gosyer.jui.domain.server.model.Proxy
+import ca.gosyer.jui.domain.server.model.SERVER_PORT_RANGE
 import ca.gosyer.jui.domain.server.service.ServerHostPreferences
 import ca.gosyer.jui.domain.server.service.ServerPreferences
 import ca.gosyer.jui.domain.settings.interactor.GetSettings
@@ -533,6 +534,8 @@ fun SettingsServerScreenContent(
                         serverPort,
                         stringResource(MR.strings.server_port),
                         subtitle = serverPort.collectAsState().value,
+                        isTextValid = { (it.toIntOrNull() ?: 0) in SERVER_PORT_RANGE },
+                        errorMessage = stringResource(MR.strings.invalid_server_port),
                     )
                 }
                 item {
