@@ -19,6 +19,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.stateIn
 
+val SERVER_PORT_RANGE = 1..65535
+
 class ServerUrlPreference(
     private val key: String,
     private val server: Preference<String>,
@@ -27,9 +29,11 @@ class ServerUrlPreference(
 ) : Preference<Url> {
     override fun key(): String = key
 
+    private fun validPort(value: Int): Int = if (value in SERVER_PORT_RANGE) value else port.defaultValue()
+
     override fun get(): Url =
         URLBuilder(server.get()).apply {
-            port = this@ServerUrlPreference.port.get()
+            port = validPort(this@ServerUrlPreference.port.get())
             if (pathPrefix.isSet()) {
                 pathPrefix.get().ifBlank { null }?.let { path(it) }
             }
@@ -57,7 +61,7 @@ class ServerUrlPreference(
     override fun changes(): Flow<Url> =
         combine(server.getAsFlow(), port.getAsFlow(), pathPrefix.getAsFlow()) { server, port, pathPrefix ->
             URLBuilder(server).apply {
-                this.port = port
+                this.port = validPort(port)
                 if (pathPrefix.isNotBlank()) {
                     path(pathPrefix)
                 }

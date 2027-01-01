@@ -185,6 +185,8 @@ fun EditTextPreference(
     maxLines: Int = 1,
     singleLine: Boolean = true,
     visualTransformation: VisualTransformation = VisualTransformation.None,
+    isTextValid: (String) -> Boolean = { true },
+    errorMessage: String = "",
 ) {
     val dialogState = rememberMaterialDialogState()
     PreferenceRow(
@@ -211,6 +213,8 @@ fun EditTextPreference(
             prefill = value,
             textFieldStyle = TextFieldStyle.Outlined,
             visualTransformation = visualTransformation,
+            isTextValid = isTextValid,
+            errorMessage = errorMessage,
             onInput = { preference.value = it },
             maxLines = maxLines,
             singleLine = singleLine,
